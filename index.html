@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AirVive</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(to bottom, #0b1d3a, #4b2b7d);
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #0b1d3a;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 30px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #aaa;
+    }
+
+    #home, #generate-screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: calc(100vh - 80px);
+    }
+
+    #home {
+      display: flex;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 60px;
+    }
+
+    .card {
+      width: 170px;
+      height: 170px;
+      background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="photo_2025-08-05_12-47-23.jpg" alt="AirVive Logo">
+      <h3>AirVive</h3>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="me.html" onclick="showGenerator()">Start generating</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h1>Welcome to AirVive</h1>
+    </section>
+
+    <section id="generate-screen" class="hidden">
+      <div class="card-container">
+        <div class="card">
+          <div>Gas volume</div>
+          <div style="font-weight: normal;">Loading...</div>
+        </div>
+        <div class="card">
+          <div>Gas Type</div>
+          <div style="font-weight: normal;">Loading...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showGenerator() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("generate-screen").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>

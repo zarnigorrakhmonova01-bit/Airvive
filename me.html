@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AirVive</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(to bottom, #0b1d3a, #4b2b7d);
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #0b1d3a;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 30px;
+      font-weight: bold;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: #aaa;
+    }
+
+    section {
+      display: none;
+      height: calc(100vh - 80px);
+      padding: 20px;
+    }
+
+    .active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 170px;
+      height: 170px;
+      background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+    }
+
+    #bottom-cards .card-container {
+      position: absolute;
+      bottom: 60px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .button {
+      margin-top: 30px;
+      padding: 12px 20px;
+      font-weight: bold;
+      color: white;
+      background: #444cf7;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #363ee1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="photo_2025-08-05_12-47-23.jpg" alt="AirVive Logo">
+      <h3>AirVive</h3>
+    </div>
+    <nav>
+      <a onclick="showScreen('home')">Home</a>
+      <a onclick="showScreen('about')">About</a>
+      <a onclick="showScreen('generate')">Start generating</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="active">
+    <h1>Welcome to AirVive</h1>
+  </section>
+
+  <!-- Generating Screen -->
+  <section id="generate">
+    <div class="card-container">
+      <div class="card">
+        <div>Gas volume</div>
+        <div style="font-weight: normal;">Loading...</div>
+      </div>
+      <div class="card">
+        <div>Gas Type</div>
+        <div style="font-weight: normal;">Loading...</div>
+      </div>
+    </div>
+    <button class="button" onclick="showScreen('bottom-cards')">Show Cards at Bottom</button>
+  </section>
+
+  <!-- Bottom Cards Screen -->
+  <section id="bottom-cards">
+    <h2>Bottom Cards View</h2>
+    <div class="card-container">
+      <div class="card">
+        <div>Gas volume</div>
+        <div style="font-weight: normal;">Loading...</div>
+      </div>
+      <div class="card">
+        <div>Gas Type</div>
+        <div style="font-weight: normal;">Loading...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dummy About -->
+  <section id="about">
+    <h2>About AirVive</h2>
+    <p>This is a simple web app for monitoring air quality.</p>
+  </section>
+
+  <script>
+    function showScreen(id) {
+      const sections = document.querySelectorAll("section");
+      sections.forEach(section => section.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
